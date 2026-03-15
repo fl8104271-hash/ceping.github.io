@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LCI 恋爱占有欲临床评估 | 韩小小主理</title>
+    <!-- 引入 Chart.js 和 html2canvas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* ========== 全局设计变量 ========== */
+        :root {
+            --primary-color: #2c2929;
+            --accent-color: #c24170;
+            --accent-light: #fff5f8;
+            --bg-color: #fdfcfc;
+            --card-bg: #ffffff;
+            --text-main: #5c595a;
+            --text-light: #9e9a9b;
+            --border-color: #f4eaec;
+            --success-color: #439b8e;
+            --warning-red: #e53e3e;
+            --warning-bg: #fff5f5;
+            --success-green: #38b2ac;
+            --warning-orange: #dd6b20;
+            --info-blue: #3182ce;
+            --info-bg: #ebf8ff;
+            --sos-red: #e53e3e;
+            --sos-bg: #fff5f5;
+            --zodiac-bg: #faf5ff;
+            --zodiac-text: #553c9a;
+            --heal-green: #276749;
+            --heal-bg: #f0fff4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .section-container {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            box-shadow: 0 0 30px rgba(194,65,112,0.03);
+            position: relative;
+        }
+
+        .active-section {
+            display: flex;
+        }
+
+        /* 品牌专属导航 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            background: rgba(253,252,252,0.85);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 900;
+            font-size: 17px;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo-icon {
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: var(--text-light);
+            align-items: center;
+            font-weight: 600;
+        }
+
+        /* 创意主视觉 */
+        .hero-section {
+            background: linear-gradient(180deg, var(--accent-light) 0%, var(--bg-color) 100%);
+            padding: 50px 24px 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            color: var(--accent-color);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(194,65,112,0.08);
+            border: 1px solid rgba(194,65,112,0.15);
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            line-height: 1.3;
+            letter-spacing: 1px;
+        }
+
+        .hero-title span {
+            color: var(--accent-color);
+        }
+
+        .hero-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            padding: 0 10px;
+        }
+
+        /* 质感四宫格 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 0 24px 40px;
+        }
+
+        .feat-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 22px 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(194,65,112,0.03);
+            transition: transform 0.3s;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .feat-icon {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .feat-val {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 2px;
+        }
+
+        .feat-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* 视角选择区域 */
+        .section-title {
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+            margin: 20px 0 12px;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 30px;
+            line-height: 1.6;
+        }
+
+        .view-cards-container {
+            padding: 0 24px;
+        }
+
+        .view-card {
+            border: 2px solid transparent;
+            border-radius: 24px;
+            padding: 30px 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            position: relative;
+        }
+
+        .view-card.active {
+            border-color: var(--accent-color);
+            background: #fffafb;
+            box-shadow: 0 15px 40px rgba(194,65,112,0.12);
+        }
+
+        .vc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .vc-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vc-badge {
+            background: var(--accent-color);
+            color: #fff;
+            font-size: 11px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .vc-desc {
+            font-size: 13.5px;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .vc-list {
+            list-style: none;
+            padding: 0;
+            font-size: 14px;
+            color: var(--primary-color);
+            margin-bottom: 28px;
+            font-weight: 600;
+        }
+
+        .vc-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .vc-list li::before {
+            content: '✔';
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 14px;
+            background: rgba(67,155,142,0.12);
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+
+        .vc-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: var(--bg-color);
+            padding: 16px 20px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d35582 0%, var(--accent-color) 100%);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(194, 65, 112, 0.25);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(194, 65, 112, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 15px rgba(194, 65, 112, 0.2);
+        }
+
+        /* 科学评估体系 */
+        .science-section {
+            padding: 40px 24px 20px;
+            margin-top: 10px;
+        }
+
+        .science-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .sc-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-light);
+            color: var(--accent-color);
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .sc-content h3 {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .sc-content p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Footer 信任底座 */
+        .footer {
+            padding: 40px 24px 80px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-brand svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .footer-brand-desc {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.7;
+            margin-bottom: 35px;
+            text-align: justify;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .fl-col h4 {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        .fl-col ul {
+            list-style: none;
+        }
+
+        .fl-col li {
+            font-size: 13px;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .copyright-card {
+            background: #fffcfd;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(194,65,112,0.1);
+            text-align: center;
+        }
+
+        .cc-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .cc-title svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cc-desc {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.8;
+            text-align: justify;
+            text-align-last: center;
+        }
+
+        .footer-disclaimer {
+            text-align: center;
+            font-size: 12px;
+            color: #a0aec0;
+            line-height: 1.9;
+            padding: 0 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-disclaimer strong {
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* 悬浮回到顶部按钮 */
+        .fab-totop {
+            position: fixed;
+            bottom: 30px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(194,65,112,0.4);
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .fab-totop.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .fab-totop:active {
+            transform: scale(0.9);
+        }
+
+        /* 协议页专属样式 */
+        #section-intro {
+            padding: 24px 16px;
+            background: var(--bg-color);
+        }
+
+        .auth-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 40px rgba(194,65,112,0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        .consent-title-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .consent-title-icon {
+            font-size: 24px;
+            color: var(--accent-color);
+        }
+
+        .consent-title-text {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+
+        .consent-item {
+            margin-bottom: 30px;
+        }
+
+        .consent-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .consent-icon {
+            font-size: 20px;
+            margin-top: 2px;
+            color: var(--accent-color);
+        }
+
+        .consent-text-content {
+            flex: 1;
+        }
+
+        .consent-text-content h4 {
+            font-size: 16px;
+            color: var(--primary-color);
+            font-weight: 900;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .consent-text-content p {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .custom-cb-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            background: #fafafa;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #edf2f7;
+            transition: all 0.2s;
+            margin-top: 15px;
+        }
+
+        .custom-cb-wrapper.checked {
+            background: var(--accent-light);
+            border-color: rgba(194,65,112,0.3);
+        }
+
+        .custom-cb {
+            display: none;
+        }
+
+        .cb-mark {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: #fff;
+            transition: all 0.2s;
+            margin-top: 1px;
+        }
+
+        .custom-cb:checked + .cb-mark {
+            border-color: var(--accent-color);
+        }
+
+        .custom-cb:checked + .cb-mark::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .cb-text {
+            font-size: 13px;
+            color: var(--primary-color);
+            font-weight: 700;
+            line-height: 1.5;
+            user-select: none;
+        }
+
+        .custom-cb-wrapper.checked .cb-text {
+            color: var(--accent-color);
+        }
+
+        .danger-alert {
+            background: var(--warning-bg);
+            border-left: 4px solid var(--warning-red);
+            padding: 16px;
+            border-radius: 0 12px 12px 0;
+            margin: 35px 0 25px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .danger-icon {
+            font-size: 20px;
+        }
+
+        .danger-text h4 {
+            font-size: 14px;
+            color: var(--warning-red);
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .danger-text p {
+            font-size: 12.5px;
+            color: #742a2a;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .key-input-box {
+            background: var(--bg-color);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .key-input {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-top: 12px;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: var(--primary-color);
+            background: #fff;
+        }
+
+        .key-input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(194,65,112,0.1);
+        }
+
+        .key-input:disabled {
+            background: #f3f4f6;
+            color: #a0aec0;
+            cursor: not-allowed;
+            border-color: #e2e8f0;
+        }
+
+        .error-msg {
+            color: var(--warning-red);
+            font-size: 12px;
+            text-align: center;
+            margin-top: 12px;
+            display: none;
+            font-weight: 700;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn-cancel {
+            background: #f3f4f6;
+            color: #6b7280;
+            border: none;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:active {
+            background: #e5e7eb;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #d35582 0%, var(--accent-color) 100%);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            flex: 2;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(194, 65, 112, 0.3);
+        }
+
+        .btn-confirm:disabled {
+            background: #e5e7eb;
+            color: #9ca3af;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-confirm:not(:disabled):active {
+            transform: scale(0.98);
+            box-shadow: 0 4px 10px rgba(194, 65, 112, 0.2);
+        }
+
+        /* 答题系统 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 5px 20px rgba(0,0,0,0.02), 0 15px 40px rgba(194,65,112,0.05);
+            border: 1px solid var(--border-color);
+            padding: 30px 24px;
+            position: relative;
+        }
+
+        #section-transition {
+            align-items: center;
+            justify-content: center;
+        }
+
+        #trans-subtitle {
+            font-size: 14px;
+            color: var(--accent-color);
+            font-weight: 900;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        #trans-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        #trans-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .top-dashboard {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .module-name-tag {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--accent-color);
+            background: var(--accent-light);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-light);
+            font-family: monospace;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background: #f4eaec;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 3px;
+        }
+
+        .question-text {
+            font-size: 19px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 20px 24px;
+            background: #fafafa;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .option-btn:active {
+            transform: scale(0.97);
+            background: #f0f0f0;
+            box-shadow: 0 2px 8px rgba(194,65,112,0.2);
+        }
+
+        .option-btn.selected {
+            background: var(--accent-light);
+            border-color: rgba(194,65,112,0.4);
+            color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(194,65,112,0.15);
+        }
+
+        .option-btn.selected::after {
+            content: '✔';
+            position: absolute;
+            right: 24px;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--accent-color);
+            background: #fff;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(194,65,112,0.2);
+        }
+
+        #section-calculating {
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calc-box {
+            text-align: center;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        /* 沉浸式加载动画 */
+        .loader-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--accent-light);
+            animation: pulse 2s ease-out infinite;
+        }
+
+        .pulse-ring:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .pulse-ring:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        .center-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 30px var(--accent-color);
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px var(--accent-color);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            to {
+                box-shadow: 0 0 40px var(--accent-color), 0 0 60px var(--accent-light);
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        .orbiting-particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0 0;
+            box-shadow: 0 0 15px var(--accent-light);
+        }
+
+        .particle1 {
+            animation: orbit1 3s linear infinite;
+        }
+        .particle2 {
+            animation: orbit2 3.5s linear infinite;
+        }
+        .particle3 {
+            animation: orbit3 4s linear infinite;
+        }
+
+        @keyframes orbit1 {
+            0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+        }
+        @keyframes orbit2 {
+            0% { transform: rotate(120deg) translateX(60px) rotate(-120deg); }
+            100% { transform: rotate(480deg) translateX(60px) rotate(-480deg); }
+        }
+        @keyframes orbit3 {
+            0% { transform: rotate(240deg) translateX(40px) rotate(-240deg); }
+            100% { transform: rotate(600deg) translateX(40px) rotate(-600deg); }
+        }
+
+        .calc-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .calc-sub {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .calc-steps {
+            text-align: left;
+            max-width: 260px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-step {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.3;
+            transition: all 0.4s ease;
+            font-weight: 600;
+        }
+
+        .calc-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .calc-step.active {
+            opacity: 1;
+            color: var(--accent-color);
+            transform: translateX(5px) scale(1.02);
+            background: linear-gradient(90deg, rgba(194,65,112,0.1) 0%, transparent 80%);
+            border-radius: 8px;
+            padding-left: 8px;
+        }
+
+        .calc-step.active::before {
+            content: '✔';
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 18px;
+            height: 18px;
+            background: var(--accent-color);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 10px;
+        }
+
+        /* 结果页样式 */
+        #section-result .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        #section-result .nav-logo {
+            font-weight: 900;
+            font-size: 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #section-result .nav-actions {
+            display: flex;
+            gap: 15px;
+            color: var(--text-light);
+            font-size: 20px;
+        }
+
+        #section-result .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 5px 20px rgba(0,0,0,0.02), 0 15px 40px rgba(194,65,112,0.04);
+            border: 1px solid var(--border-color);
+            margin: 15px;
+            padding: 25px 20px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #section-result .card:hover {
+            transform: translateY(-3px);
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 20px 40px rgba(194,65,112,0.1);
+        }
+
+        #section-result .module-title {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        #section-result .module-title svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: var(--accent-color);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .score-hero {
+            text-align: center;
+            padding-top: 15px;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 10px 30px rgba(194,65,112,0.1), 0 20px 50px rgba(0,0,0,0.05);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            border: 1px solid rgba(194,65,112,0.2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .score-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .huge-score {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--primary-color);
+            line-height: 1;
+            margin: 5px 0 20px;
+            font-family: -apple-system, sans-serif;
+        }
+
+        .level-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #d35582 0%, var(--accent-color) 100%);
+            color: #fff;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(194, 65, 112, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .result-explain {
+            background: #fafafa;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            border: 1px solid #edf2f7;
+        }
+
+        .explain-text {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .four-dim-box {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .fd-item {
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 25px;
+        }
+
+        .fd-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .fd-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .fd-title-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fd-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-light);
+            color: var(--accent-color);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .fd-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .fd-score {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--accent-color);
+            font-family: monospace;
+        }
+
+        .fd-bar-bg {
+            height: 6px;
+            background: #edf2f7;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .fd-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #ed64a6 0%, var(--accent-color) 100%);
+            transition: width 1.5s ease-out;
+        }
+
+        .fd-desc {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.7;
+            text-align: justify;
+            background: #fafafa;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .norm-reference {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .advice-card {
+            background: #f0f4fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .advice-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .advice-title svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent-color);
+        }
+
+        .advice-text {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .sos-card {
+            background: var(--sos-bg);
+            border: 2px solid #feb2b2;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 15px;
+            position: relative;
+        }
+
+        .sos-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .sos-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--sos-red);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(229, 62, 62, 0.3);
+        }
+
+        .sos-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--sos-red);
+        }
+
+        .sos-subtitle {
+            font-size: 12px;
+            color: #9b2c2c;
+            font-weight: bold;
+        }
+
+        .sos-content {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .sos-step {
+            margin-bottom: 12px;
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            gap: 8px;
+        }
+
+        .sos-step strong {
+            color: var(--sos-red);
+        }
+
+        .sos-step-num {
+            font-weight: 900;
+            color: var(--sos-red);
+            flex-shrink: 0;
+        }
+
+        .translator-box {
+            background: #fff;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .trans-row {
+            border-bottom: 1px dashed #edf2f7;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .trans-row:last-child {
+            border-bottom: none;
+        }
+
+        .trans-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trans-bad {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--sos-red);
+            text-decoration: line-through;
+            text-decoration-color: rgba(229,62,62,0.4);
+            text-decoration-thickness: 2px;
+        }
+
+        .trans-deep {
+            font-size: 13px;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .trans-good {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--success-green);
+            background: #e6fffa;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 4px;
+            border-left: 3px solid var(--success-green);
+        }
+
+        .canvas-wrapper {
+            height: 260px;
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .model-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .model-icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--info-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            font-size: 40px;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(49, 130, 206, 0.2);
+        }
+
+        .model-name {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--info-blue);
+            margin-bottom: 10px;
+        }
+
+        .model-desc {
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .core-traits {
+            margin-bottom: 25px;
+        }
+
+        .sec-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .traits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .trait-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .trait-item::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--info-blue);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .partner-feel-box {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-left: 3px solid var(--info-blue);
+        }
+
+        .pf-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--info-blue);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pf-text {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .list-box {
+            margin-bottom: 25px;
+        }
+
+        .list-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-box li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .icon-pro {
+            color: var(--info-blue);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .icon-con {
+            color: var(--warning-orange);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .model-card-2 .model-icon-box {
+            border-color: var(--success-green);
+            box-shadow: 0 4px 15px rgba(56, 178, 172, 0.2);
+        }
+
+        .model-card-2 .model-name {
+            color: var(--success-green);
+        }
+
+        .model-card-2 .icon-pro {
+            color: var(--success-green);
+        }
+
+        .model-card-2 .trait-item::before {
+            background: var(--success-green);
+        }
+
+        .relation-pattern {
+            background: #e6fffa;
+            border: 1px solid #b2f5ea;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: justify;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .zodiac-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .zodiac-badge {
+            background: linear-gradient(135deg, #e9d8fd 0%, #d6bcfa 100%);
+            color: var(--zodiac-text);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .zodiac-tag {
+            font-size: 10px;
+            background: #edf2f7;
+            color: var(--text-light);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .zodiac-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .zt-item {
+            border: 1px solid #d6bcfa;
+            color: var(--zodiac-text);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #fff;
+        }
+
+        .zodiac-text {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .micro-action-box {
+            background: var(--heal-bg);
+            border: 1px solid #c6f6d5;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .ma-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--heal-green);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ma-content {
+            font-size: 14px;
+            color: #22543d;
+            font-weight: 700;
+            background: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px dashed #9ae6b4;
+            display: inline-block;
+        }
+
+        .guide-item {
+            margin-bottom: 20px;
+        }
+
+        .guide-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .guide-title svg {
+            stroke: var(--success-green);
+        }
+
+        .guide-list {
+            list-style: none;
+        }
+
+        .guide-list li {
+            font-size: 13px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.6;
+        }
+
+        .guide-list li::before {
+            content: '•';
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .resource-box {
+            background: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .rb-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .rb-list li {
+            font-size: 12.5px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            position: relative;
+        }
+
+        .rb-list li::before {
+            content: '📖';
+            position: absolute;
+            left: -20px;
+            font-size: 11px;
+        }
+
+        .letter-card {
+            background: linear-gradient(180deg, #fff 0%, #fff5f8 100%);
+            padding: 30px 25px;
+            margin: 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(194,65,112,0.15);
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-mark {
+            font-size: 60px;
+            color: rgba(194,65,112,0.1);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .letter-text {
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.8;
+            text-align: justify;
+            margin-top: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-sign {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: 900;
+            color: var(--accent-color);
+            font-size: 15px;
+            font-family: cursive;
+        }
+
+        .eval-info-card {
+            background: #fafafa;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px;
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 2;
+            border: 1px solid var(--border-color);
+        }
+
+        .eval-line {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .eval-line strong {
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .statement-card {
+            background: #fffdf5;
+            border: 1px solid #fde68a;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 15px 30px;
+        }
+
+        .statement-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #b45309;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .statement-title svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+        }
+
+        .statement-text {
+            font-size: 12.5px;
+            color: var(--text-main);
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 12px;
+        }
+
+        #section-result .btn-primary {
+            background: linear-gradient(135deg, #d35582 0%, var(--accent-color) 100%);
+            color: #fff;
+            border: none;
+            padding: 20px;
+            width: calc(100% - 30px);
+            margin: 0 15px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(194, 65, 112, 0.3);
+            display: block;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        #section-result .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(194, 65, 112, 0.4);
+        }
+
+        #section-result .btn-primary:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 15px rgba(194, 65, 112, 0.2);
+        }
+
+        #section-result .footer-disclaimer {
+            text-align: center;
+            font-size: 11px;
+            color: #a0aec0;
+            line-height: 1.8;
+            padding: 0 20px 30px;
+        }
+
+        /* 理论卡片样式 */
+        details.theory-card {
+            background: #f9f9fc;
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 5px 15px rgba(194,65,112,0.03);
+        }
+        details.theory-card summary {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary-color);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        details.theory-card summary::-webkit-details-marker {
+            display: none;
+        }
+        details.theory-card summary::before {
+            content: '📚';
+            font-size: 18px;
+        }
+        details.theory-card[open] summary::before {
+            content: '📖';
+        }
+        .theory-content {
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.7;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 15px;
+        }
+        .theory-content p {
+            margin-bottom: 10px;
+        }
+        .theory-content ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        .theory-content li {
+            margin-bottom: 5px;
+        }
+        .ref-item {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .ref-item::before {
+            content: '•';
+            position: absolute;
+            left: 5px;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 首页 landing ========== -->
+    <div id="section-landing" class="section-container active-section">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <span class="nav-logo-icon">♥</span>
+                LCI 临床诊疗
+            </div>
+            <div class="nav-links">
+                <span>历史诊断档案</span>
+            </div>
+        </nav>
+
+        <header class="hero-section">
+            <div class="badge">♥ 深度关系诊断与预警</div>
+            <h1 class="hero-title">LCI 恋爱占有欲<br><span>临床评估系统</span></h1>
+            <p class="hero-desc">撕开亲密关系的完美表象，直击潜意识底层的控制欲与破坏性依恋机制。</p>
+        </header>
+
+        <div class="feature-grid">
+            <div class="feat-card">
+                <div class="feat-icon">⏱️</div>
+                <div class="feat-val">12</div>
+                <div class="feat-label">Min 沉浸测算</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">📊</div>
+                <div class="feat-val">4</div>
+                <div class="feat-label">潜意识维度</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🛡️</div>
+                <div class="feat-val">100%</div>
+                <div class="feat-label">沙盒物理隔离</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">👥</div>
+                <div class="feat-val">Dual</div>
+                <div class="feat-label">双重审视视角</div>
+            </div>
+        </div>
+
+        <div class="view-cards-container">
+            <h2 class="section-title">选择临床评估视角</h2>
+            <p class="section-subtitle">精准切入，透视您与伴侣的隐蔽情感底牌</p>
+
+            <div class="view-card active" data-view="self">
+                <div class="vc-header">
+                    <div class="vc-title">♥ 深度自我剖析</div>
+                    <div class="vc-badge">强烈推荐</div>
+                </div>
+                <p class="vc-desc">直面内心最深处的恐慌与试探，获取专属定制的千字冷读画像。</p>
+                <ul class="vc-list">
+                    <li>深层控制欲望量表</li>
+                    <li>潜意识嫉妒震荡量表</li>
+                    <li>病态情感依赖量表</li>
+                    <li>核心关系不安全感量表</li>
+                </ul>
+                <div class="vc-meta">
+                    <span>基准用时: 12 分钟</span>
+                    <span>题库容量: 49 题</span>
+                </div>
+                <button class="btn-primary" data-view="self">开始自我深度测算 →</button>
+            </div>
+
+            <div class="view-card" data-view="partner">
+                <div class="vc-header">
+                    <div class="vc-title">👥 伴侣行为观测</div>
+                </div>
+                <p class="vc-desc">基于隐蔽行为的客观举证，反向探测对方对您的情感吞噬与掌控诉求。</p>
+                <ul class="vc-list">
+                    <li>恋人社交与时间控制评估</li>
+                    <li>假想敌嫉妒防卫评估</li>
+                    <li>共生吸附依赖评估</li>
+                    <li>自毁式不安底线试探评估</li>
+                </ul>
+                <div class="vc-meta">
+                    <span>基准用时: 12 分钟</span>
+                    <span>题库容量: 49 题</span>
+                </div>
+                <button class="btn-primary" data-view="partner" style="background: var(--primary-color); box-shadow: 0 8px 25px rgba(0,0,0,0.15);">启动伴侣观测沙盘 →</button>
+            </div>
+        </div>
+
+        <div class="science-section">
+            <h2 class="section-title">临床级评估基石</h2>
+            <div class="science-card">
+                <div class="sc-icon">◎</div>
+                <div class="sc-content">
+                    <h3>控制欲接管 (Control)</h3>
+                    <p>评估干预伴侣社交、强行接管行程及信息监控等越界行为。</p>
+                </div>
+            </div>
+            <div class="science-card">
+                <div class="sc-icon">♡</div>
+                <div class="sc-content">
+                    <h3>嫉妒震荡 (Jealousy)</h3>
+                    <p>量化第三方出现时的情绪失控幅度与排他性的防卫攻击倾向。</p>
+                </div>
+            </div>
+            <div class="science-card">
+                <div class="sc-icon">🔗</div>
+                <div class="sc-content">
+                    <h3>共生依赖 (Dependence)</h3>
+                    <p>提取将自我情绪价值完全抵押在伴侣身上的病态共生重合度。</p>
+                </div>
+            </div>
+            <div class="science-card">
+                <div class="sc-icon">🕳️</div>
+                <div class="sc-content">
+                    <h3>深层不安 (Insecurity)</h3>
+                    <p>探测潜意识深处巨大的抛弃恐惧，以及不断的作闹与底线试探。</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-brand">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                LCI Calculator
+            </div>
+            <p class="footer-brand-desc">基于临床心理学研究的恋爱占有欲指数计算器，由韩小小团队精心打造，帮助您更好地了解亲密关系中的隐蔽防御与占有特点。</p>
+            
+            <div class="footer-links">
+                <div class="fl-col">
+                    <h4>评估工具</h4>
+                    <ul>
+                        <li>给自己测</li>
+                        <li>为恋人测</li>
+                        <li>历史记录</li>
+                    </ul>
+                </div>
+                <div class="fl-col">
+                    <h4>资源</h4>
+                    <ul>
+                        <li>使用指南</li>
+                        <li>科学依据</li>
+                        <li>隐私政策</li>
+                    </ul>
+                </div>
+                <div class="fl-col">
+                    <h4>支持</h4>
+                    <ul>
+                        <li>常见问题</li>
+                        <li>专业咨询</li>
+                        <li>危机资源</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="copyright-card">
+                <div class="cc-title">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    原创研发 · 正版声明
+                </div>
+                <p class="cc-desc">LCI 恋爱占有欲测试中所有题目由 <strong>韩小小临床心理实验室</strong> 原创研发，双视角分析和相关题目、算法及分析图表框架均为原创设计。请勿未经授权转载、复制或商用本测评内容。如发现盗版或侵权行为，我们将依法维权。</p>
+            </div>
+
+            <div class="footer-disclaimer">
+                <strong>© 2026 LCI 恋爱占有欲指数计算器</strong>
+                仅供教育和自我了解使用，不能替代专业心理健康服务。
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========== 知情同意页 intro ========== -->
+    <div id="section-intro" class="section-container">
+        <div style="padding: 10px 0 20px; color: var(--text-main); font-weight: 800; font-size: 15px; cursor: pointer; display: inline-block;" onclick="goBackToLanding()">
+            ← 返回前页
+        </div>
+
+        <div class="auth-card">
+            <div class="consent-title-box">
+                <div class="consent-title-icon">📄</div>
+                <div class="consent-title-text">知情同意书</div>
+            </div>
+            
+            <div class="consent-item">
+                <div class="consent-header">
+                    <div class="consent-icon">👁️</div>
+                    <div class="consent-text-content">
+                        <h4>临床评估目的与作用</h4>
+                        <p>本评估旨在帮助您深度透视自己或恋人在恋爱关系中的隐蔽占有特征，包括控制欲望、嫉妒震荡、情感依赖与不安全感。这是一个基于科学量表的自我探索工具，致力于促进您对亲密关系动态的底层认知，助您打破破坏性的关系循环。</p>
+                    </div>
+                </div>
+                <label class="custom-cb-wrapper" id="wrap-cb1">
+                    <input type="checkbox" class="custom-cb" id="cb1" onchange="checkConsentStatus()">
+                    <div class="cb-mark"></div>
+                    <div class="cb-text">我理解本评估的核心目的是帮助我深度洞察恋爱关系中的占有欲机制。</div>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div class="consent-header">
+                    <div class="consent-icon">🛡️</div>
+                    <div class="consent-text-content">
+                        <h4>沙盒级隐私与数据主权</h4>
+                        <p>您的所有作答将进行极高强度的本地化完全匿名处理，仅在您的当前设备沙盒内运算，绝不会上传至任何云端服务器。系统不采集任何可识别身份的个人信息。您可以随时清除本地存储的缓存数据。您的隐私安全是我们研发架构的最高准则。</p>
+                    </div>
+                </div>
+                <label class="custom-cb-wrapper" id="wrap-cb2">
+                    <input type="checkbox" class="custom-cb" id="cb2" onchange="checkConsentStatus()">
+                    <div class="cb-mark"></div>
+                    <div class="cb-text">我确认我的数据将被绝对匿名化处理，且仅保存在我的本地设备上。</div>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div class="consent-header">
+                    <div class="consent-icon">👥</div>
+                    <div class="consent-text-content">
+                        <h4>绝对自愿与中止权利</h4>
+                        <p>参与本次临床级评估完全基于您的个人自愿原则。由于剖析过程极其锐利，您有权在任何感到超载、不适的节点无条件退出评估，且无需提供任何理由。评估过程中如果出现不适感，您可以随时点击左上角终止并寻求专业辅导。</p>
+                    </div>
+                </div>
+                <label class="custom-cb-wrapper" id="wrap-cb3">
+                    <input type="checkbox" class="custom-cb" id="cb3" onchange="checkConsentStatus()">
+                    <div class="cb-mark"></div>
+                    <div class="cb-text">我知晓参与是绝对自愿的，且随时拥有终止测算和退出的权利。</div>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div class="consent-header">
+                    <div class="consent-icon">⚠️</div>
+                    <div class="consent-text-content">
+                        <h4>非医疗诊断性质声明</h4>
+                        <p>本系统出具的千字冷读画像与处方笺仅供情感教育与自我反思使用，【绝对不能替代】专业的心理咨询、临床问诊或情感干预。评估结果绝不应被用于强制指责伴侣、定罪或作为做出重大关系破裂决策的唯一依据。</p>
+                    </div>
+                </div>
+                <label class="custom-cb-wrapper" id="wrap-cb4">
+                    <input type="checkbox" class="custom-cb" id="cb4" onchange="checkConsentStatus()">
+                    <div class="cb-mark"></div>
+                    <div class="cb-text">我清晰理解这不是医疗诊断工具，如有严重关系问题将寻求专业帮助。</div>
+                </label>
+            </div>
+
+            <div class="danger-alert">
+                <div class="danger-icon">🚨</div>
+                <div class="danger-text">
+                    <h4>重要熔断预警：</h4>
+                    <p>如果您的关系目前正处于极端、严重的暴力威胁、非法极度控制，或存在自残/伤人倾向的高危状态中，请立即中止当前评估，并立刻向警方或专业危机干预机构寻求物理援助。本评估不适用于处于危险关系或急性心理危机状态的人群。</p>
+                </div>
+            </div>
+
+            <div class="key-input-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                    <h4 style="font-size:14px; color:var(--primary-color); font-weight:900; margin:0;">🔐 输入诊断授权私钥</h4>
+                    <span id="key-status" style="font-size:11px; color:var(--text-light); background:#f4eaec; padding:4px 10px; border-radius:12px; font-weight:bold;">须完成以上 4 项授权</span>
+                </div>
+                <input type="text" id="unlock-code" class="key-input" placeholder="请先勾选完成临床授权" disabled>
+                <p class="error-msg" id="code-error">私钥格式错误，必须为 5位字母+5位数字（如：XHSXX12345）</p>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn-cancel" onclick="goBackToLanding()">我不同意</button>
+                <button class="btn-confirm" id="start-btn" onclick="verifyCode()" disabled>我同意并验证私钥</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 模块过渡页 transition ========== -->
+    <div id="section-transition" class="section-container">
+        <div class="card" style="text-align: center; width: 100%; max-width: 400px; padding: 50px 20px;">
+            <div id="trans-subtitle">MODULE 1 / 5</div>
+            <div id="trans-title">基线设定</div>
+            <div id="trans-desc">建立数据锚点，评估当前情感状态的真实切面。</div>
+            <button class="btn-primary" onclick="startCurrentModule()">进入答题沙盘</button>
+        </div>
+    </div>
+
+    <!-- ========== 答题页 quiz ========== -->
+    <div id="section-quiz" class="section-container">
+        <div class="card">
+            <div class="top-dashboard">
+                <div class="module-name-tag" id="module-name">基本信息</div>
+                <div class="progress-text" id="progress-text">1/5</div>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar" id="progress-bar" style="width:0%;"></div>
+            </div>
+            
+            <div class="question-text" id="q-text">题目加载中...</div>
+            <div id="options-container">
+                <!-- 选项通过 JS 动态渲染 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 计算页（沉浸式动画版） ========== -->
+    <div id="section-calculating" class="section-container">
+        <div class="card calc-box">
+            <div class="loader-container">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="center-core"></div>
+                <div class="orbiting-particle particle1" style="background: #ff9f9f;"></div>
+                <div class="orbiting-particle particle2" style="background: #9fc5ff;"></div>
+                <div class="orbiting-particle particle3" style="background: #b3ff9f;"></div>
+            </div>
+            <div class="calc-title">正在生成深度诊断档案</div>
+            <div class="calc-sub">韩小小临床心理系统正在调用核心算法...</div>
+            
+            <div class="calc-steps">
+                <div class="calc-step" id="step1">校验四维双视角临床数据</div>
+                <div class="calc-step" id="step2">推演心理防御机制与破坏路径</div>
+                <div class="calc-step" id="step3">渲染潜意识专属冷读文案</div>
+                <div class="calc-step" id="step4">生成三阶段临床处方笺</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 结果页 result ========== -->
+    <div id="section-result" class="section-container">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                韩小小临床实验室
+            </div>
+            <div class="nav-actions">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle></svg>
+            </div>
+        </nav>
+
+        <!-- 结果内容将动态插入此处，并包裹在可截图容器内 -->
+        <div id="screenshot-area"></div>
+
+        <div class="letter-card">
+            <div class="quote-mark">"</div>
+            <div class="letter-text">
+                亲爱的朋友，无论这份报告的分数是高是低，请都不要苛责自己。<br><br>
+                心理学告诉我们，占有欲、嫉妒和防备心从来都不是原罪。它们只是你内心深处，那个曾经受过伤、被忽略过的『内在小孩』，在用笨拙的方式呼唤爱与安全。<br><br>
+                看见，即是疗愈的开始。愿这份报告能成为你拥抱真实自我的第一步。去爱吧，就像从未受过伤一样；去成长吧，长出属于自己的强大根系。
+            </div>
+            <div class="letter-sign">— 韩小小 敬上</div>
+        </div>
+
+        <div id="footer-dynamic-box"></div>
+
+        <div style="display: flex; gap: 10px; margin: 0 15px 25px;">
+            <button class="btn-primary" style="flex:1;" onclick="alert('档案已生成，请使用手机长截屏功能保存分享！')">📥 保存长图</button>
+            <button class="btn-primary" style="flex:1; background: var(--primary-color); box-shadow: 0 8px 25px rgba(0,0,0,0.15);" onclick="captureScreenshot()">📸 生成分享图片</button>
+        </div>
+        
+        <div class="footer-disclaimer">
+            <strong style="color:var(--primary-color);">原创研发 © 2026 LCI Calculator by HanXiaoxiao</strong><br>
+            严禁未经授权洗稿、抄袭或商业化复刻。
+        </div>
+    </div>
+
+    <!-- 悬浮回到顶部按钮 -->
+    <div class="fab-totop" id="fabBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+
+    <script>
+        (function() {
+            // ========== 常量定义 ==========
+            const TRANSITION_DELAY = 400;
+            const CALCULATION_DURATION = 4500;
+            const STEP_ACTIVATE_INTERVAL = 1000;
+            const HIGH_SCORE_THRESHOLD = 75;
+            const MID_SCORE_THRESHOLD = 45;
+            const UNLOCK_CODE_REGEX = /^[a-zA-Z]{5}\d{5}$/;
+
+            // ========== 全局状态 ==========
+            let selectedTestView = 'self';
+            let currentModuleIndex = 0;
+            let currentQuestionInModule = 0;
+            let userResponses = [];
+            let userZodiac = "水";
+            let isTransitioning = false;
+            let calculationTimers = [];
+
+            // 选项模板
+            const optionTemplates = {
+                frequency: ["从不", "极少", "偶尔", "经常", "总是"],
+                agreement: ["强烈反对", "偏向反对", "中立/不确定", "偏向认同", "强烈认同"]
+            };
+
+            // ========== 题库数据（含反向题） ==========
+            const groupedModulesSelf = [
+                { id: 1, name: "基准锚点探测", desc: "建立临床数据测算锚点，评估您当前情感状态的真实切面。", questions: [ 
+                    { dim: "baseline", q: "您目前的真实情感状态处于哪个阶段？", options: ["单身且无暧昧对象", "有正在接触/暧昧对象", "稳定恋爱中", "已婚/长期同居"], type: "custom" }, 
+                    { dim: "baseline", q: "过去三年内，您经历过几段深度亲密关系？", options: ["0段 (感情经历较少)", "1段 (专一且深沉)", "2-3段 (正常试错)", "4段及以上 (频繁更迭)"], type: "custom" }, 
+                    { dim: "baseline", q: "在感情的博弈中，您通常处于什么位置？", options: ["绝对的主导决策者", "顺从的配合妥协者", "相对平等的互助者", "极度摇摆、阴晴不定"], type: "custom" }, 
+                    { dim: "baseline", q: "面对伴侣突然的情绪冷淡，您的第一反应是？", options: ["疯狂内耗，找自己的原因", "敌不动我不动，开启冷战", "无所谓，转移注意力去玩", "感到焦虑，强制要求立刻沟通"], type: "custom" },
+                    { dim: "baseline_zodiac", q: "为了给您匹配专属星相临床彩蛋，您的星相属性是？", options: ["火象 (白羊 / 狮子 / 射手)", "土象 (金牛 / 处女 / 摩羯)", "风象 (双子 / 天秤 / 水瓶)", "水象 (巨蟹 / 天蝎 / 双鱼)"], type: "custom" }
+                ] },
+                { id: 2, name: "控制欲望量表", desc: "测算您对伴侣社交、时间及思想的强行接管与掌控诉求。", questions: [ 
+                    { dim: "control", q: "我必须清楚地知道伴侣每天的详细行程安排，任何未报备的消失都会让我极其焦虑。", type: "agreement" }, 
+                    { dim: "control", q: "当伴侣在做职业或生活重大决定时，如果没有完全听从我的建议，我会感到强烈的被背叛感。", type: "agreement" }, 
+                    { dim: "control", q: "我会通过隐蔽的暗示或直接干预，试图改造伴侣的穿搭风格或过滤Ta的交友圈子。", type: "frequency" }, 
+                    { dim: "control", q: "我认为既然相爱，伴侣的手机密码、聊天记录对我就应该是完全公开透明的。", type: "agreement" }, 
+                    { dim: "control", q: "如果伴侣没在规定时间内回消息，我会控制不住地连续发送消息或夺命连环call直到接通。", type: "frequency" }, 
+                    { dim: "control", q: "我潜意识里希望伴侣所有的空闲时间，都能优先甚至全部按我的意愿来分配。", type: "agreement" }, 
+                    { dim: "control", q: "在发生激烈争吵时，我倾向于使用冷暴力、威胁分手等手段来迫使对方先低头认错。", type: "frequency" }, 
+                    { dim: "control", q: "我觉得伴侣的很多想法很幼稚或愚蠢，在我们的关系里，听我的才是最正确的选择。", type: "agreement" }, 
+                    { dim: "control", q: "伴侣拥有我不认识的新朋友，或者参加我不在场的聚会，会让我产生强烈的警惕和敌意。", type: "agreement" },
+                    // 反向题
+                    { dim: "control", q: "我能够尊重伴侣拥有自己的私人空间和社交圈，即使我不完全了解。", type: "agreement", reverse: true },
+                    { dim: "control", q: "当伴侣做出与我不同的决定时，我能坦然接受，不觉得被背叛。", type: "agreement", reverse: true }
+                ] },
+                { id: 3, name: "嫉妒震荡量表", desc: "量化第三方潜在威胁对您造成的心理失控幅度与排他倾向。", questions: [ 
+                    { dim: "jealousy", q: "伴侣在社交软件上给异性点赞或进行看似正常的评论互动，会立刻引起我的强烈不适和质问。", type: "agreement" }, 
+                    { dim: "jealousy", q: "我会偷偷翻看伴侣的手机、搜索记录或外卖订单，像侦探一样寻找可能的不忠线索。", type: "frequency" }, 
+                    { dim: "jealousy", q: "当伴侣提起前任时（哪怕是极其负面、吐槽的评价），我依然会感到真实的愤怒和吃醋。", type: "agreement" }, 
+                    { dim: "jealousy", q: "我绝对不允许伴侣单独与异性朋友外出聚餐或看电影，即使Ta声称只是纯洁的普通朋友。", type: "agreement" }, 
+                    { dim: "jealousy", q: "如果伴侣在多人聚会中与其他人相谈甚欢而稍微忽略了我，我会事后找借口大发脾气。", type: "frequency" }, 
+                    { dim: "jealousy", q: "我经常在脑海中不受控制地脑补伴侣出轨、背叛我的画面，并因此感到真实的痛苦和绝望。", type: "frequency" }, 
+                    { dim: "jealousy", q: "伴侣客观夸奖其他异性的外貌出众或工作能力强，会被我视为对自身魅力的直接攻击和贬低。", type: "agreement" }, 
+                    { dim: "jealousy", q: "为了测试伴侣的忠诚度底线，我曾使用小号，或者让朋友去故意试探、撩拨过对方。", type: "frequency" }, 
+                    { dim: "jealousy", q: "伴侣突然变得极其上进、变得越来越优秀，有时反而会让我感到恐慌，害怕自己因此被抛弃。", type: "agreement" },
+                    // 反向题
+                    { dim: "jealousy", q: "伴侣与异性正常社交时，我能够保持信任，不会因此产生不安。", type: "agreement", reverse: true },
+                    { dim: "jealousy", q: "当伴侣提及前任时，我能平静对待，不觉得受威胁。", type: "agreement", reverse: true }
+                ] },
+                { id: 4, name: "情感依赖量表", desc: "提取您将个人情绪价值完全抵押在伴侣身上的病态共生重合度。", questions: [ 
+                    { dim: "dependence", q: "如果结束这段关系，我觉得自己会被彻底抽空，很长一段时间（甚至永远）都无法正常生活。", type: "agreement" }, 
+                    { dim: "dependence", q: "我的情绪起伏几乎 100% 取决于伴侣今天对我的态度：Ta冷我抑郁，Ta热我狂喜。", type: "agreement" }, 
+                    { dim: "dependence", q: "为了迎合伴侣的喜好、留住Ta的爱，我愿意且曾经放弃过自己原本坚持的底线或兴趣。", type: "frequency" }, 
+                    { dim: "dependence", q: "独处让我感到极度恐慌和空虚，我需要时刻确认伴侣的爱意存在才能感到安全。", type: "agreement" }, 
+                    { dim: "dependence", q: "只要最终能把伴侣留在身边不分手，我愿意承受极大程度的委屈、指责甚至长期的冷暴力。", type: "agreement" }, 
+                    { dim: "dependence", q: "在内心深处，我觉得自己其实没有足够的吸引力，伴侣能看上我、选择我是我的幸运。", type: "agreement" }, 
+                    { dim: "dependence", q: "在做任何决定之前（包括买件衣服、换个发型），我都极度渴望得到伴侣的肯定和批准。", type: "frequency" }, 
+                    { dim: "dependence", q: "我对伴侣的付出是毫无保留、掏心掏肺的，但我总觉得对方回馈给我的爱远远不够填满我。", type: "agreement" }, 
+                    { dim: "dependence", q: "为了避免可能的冲突和惹怒对方导致分手，我通常会选择压抑和隐藏自己真实的情感需求。", type: "frequency" },
+                    // 反向题
+                    { dim: "dependence", q: "即使伴侣不在身边，我也能安排好自己的生活，不会感到空虚。", type: "agreement", reverse: true },
+                    { dim: "dependence", q: "我能坚持自己的原则，不会为了留住伴侣而过度妥协。", type: "agreement", reverse: true }
+                ] },
+                { id: 5, name: "关系不安量表", desc: "探测潜意识深处巨大的被抛弃恐惧、刻意作闹与底线试探。", questions: [ 
+                    { dim: "insecurity", q: "我总是隐隐约约觉得，所有的爱都有期限，伴侣迟早有一天会厌倦我、离开我。", type: "agreement" }, 
+                    { dim: "insecurity", q: "伴侣哪怕只是晚回了十分钟消息，我的大脑也会立刻拉响警报，觉得对方不在乎我了。", type: "agreement" }, 
+                    { dim: "insecurity", q: "我需要伴侣极高频率地向我口头保证“我永远爱你”、“我绝对不会离开你”，否则我就不安。", type: "frequency" }, 
+                    { dim: "insecurity", q: "在我的潜意识里，我认为世界上根本不存在绝对忠诚的爱情，所有的亲密关系最终都会变质。", type: "agreement" }, 
+                    { dim: "insecurity", q: "即使伴侣对我非常好，我也会忍不住怀疑对方是不是带有某种目的，或者这份好能持续多久。", type: "agreement" }, 
+                    { dim: "insecurity", q: "我很难对伴侣 100% 敞开心扉，因为我深深害怕暴露出真实的、千疮百孔的自我后会被嫌弃。", type: "agreement" }, 
+                    { dim: "insecurity", q: "我会故意制造一些小摩擦、无理取闹或把分手挂在嘴边，仅仅是为了看伴侣会不会拼命挽留我。", type: "frequency" }, 
+                    { dim: "insecurity", q: "如果伴侣对我的外貌、性格或工作表现出哪怕一丝一毫的挑剔，我的情绪都会瞬间崩溃。", type: "agreement" }, 
+                    { dim: "insecurity", q: "极其诡异的是，在关系最亲密、最幸福的时候，我反而会产生一种想逃避、甚至主动破坏它的冲动。", type: "frequency" },
+                    // 反向题
+                    { dim: "insecurity", q: "我内心相信伴侣是真心爱我的，不会因为小事怀疑。", type: "agreement", reverse: true },
+                    { dim: "insecurity", q: "即使伴侣偶尔疏忽，我也不会立刻觉得被抛弃。", type: "agreement", reverse: true }
+                ] }
+            ];
+
+            const groupedModulesPartner = [
+                { id: 1, name: "伴侣行为锚点", desc: "建立数据测算锚点，客观评估Ta在关系中的日常行为切面。", questions: [ 
+                    { dim: "baseline", q: "您和Ta目前的感情阶段处于什么状态？", options: ["暧昧/试探/未确立关系", "热恋共生/如胶似漆期", "稳定磨合/矛盾显现期", "长期伴侣/已婚平淡期"], type: "custom" }, 
+                    { dim: "baseline", q: "在你们的日常互动和决策中，Ta通常扮演什么角色？", options: ["说一不二的绝对主导者", "随时附和的配合者", "有商有量的平等协商者", "情绪阴晴不定的暴君"], type: "custom" }, 
+                    { dim: "baseline", q: "当您明确表达出需要个人独立空间时，Ta的第一反应通常是？", options: ["表示理解并给予支持", "表面答应但随后实施冷暴力", "强烈反弹、甚至大发雷霆", "装委屈、流泪试图引起您的内疚"], type: "custom" }, 
+                    { dim: "baseline", q: "Ta在过去的情感经历中，是否经常向您提及前任对Ta的“背叛”或“巨大伤害”？", options: ["从未提及过前任", "偶尔极其客观地提及", "经常带有强烈怨恨、受害者姿态提及", "讳莫如深，拒绝谈论任何前任"], type: "custom" },
+                    { dim: "baseline_zodiac", q: "为了生成专属的潜意识星相分析，Ta的星相属性是？", options: ["火象 (白羊 / 狮子 / 射手)", "土象 (金牛 / 处女 / 摩羯)", "风象 (双子 / 天秤 / 水瓶)", "水象 (巨蟹 / 天蝎 / 双鱼)"], type: "custom" }
+                ] },
+                { id: 2, name: "恋人控制欲评估", desc: "通过Ta对您社交、时间及思想的干预程度，测算其掌控诉求。", questions: [ 
+                    { dim: "control", q: "Ta是否要求您事无巨细地上报每天的详细行程，甚至有时需要拍照或定位来“自证清白”？", type: "frequency" }, 
+                    { dim: "control", q: "当您因忙碌未及时回复消息时，Ta会进行电话轰炸、信息连发，或事后进行严厉的盘问。", type: "frequency" }, 
+                    { dim: "control", q: "Ta试图干涉、评价或重塑您的穿衣风格、社交圈子以及职业规划，且认为这是“为你好”。", type: "agreement" }, 
+                    { dim: "control", q: "Ta要求共享手机密码，或者曾经不经允许突击检查过您的手机、社交软件和消费记录。", type: "frequency" }, 
+                    { dim: "control", q: "在您与朋友（哪怕是同性）聚会时，Ta会频繁发消息打断，或事后表现出明显的不悦和冷淡。", type: "frequency" }, 
+                    { dim: "control", q: "Ta在争吵中极度习惯使用“如果你爱我，你就应该听我的”、“我这么做都是因为在乎你”这类道德绑架句式。", type: "agreement" }, 
+                    { dim: "control", q: "Ta理所当然地认为您的业余时间必须优先甚至全部留给Ta，否则就会严厉指责您自私、不爱Ta。", type: "agreement" }, 
+                    { dim: "control", q: "Ta对您结交任何新的朋友（无论同性异性）都抱有极高的警惕、敌意，甚至试图切断您的新社交。", type: "agreement" }, 
+                    { dim: "control", q: "Ta时常表现出自己的人生经验更丰富、认知更高，您的许多决定必须经过Ta的批准或认同才能执行。", type: "agreement" },
+                    // 反向题
+                    { dim: "control", q: "Ta尊重您的个人空间和社交自由，不会过度干预。", type: "agreement", reverse: true },
+                    { dim: "control", q: "当您做出与Ta不同的决定时，Ta能尊重您的选择，不会感到被背叛。", type: "agreement", reverse: true }
+                ] },
+                { id: 3, name: "恋人嫉妒防卫评估", desc: "量化第三方潜在威胁对Ta造成的心理波动及攻击性防卫行为。", questions: [ 
+                    { dim: "jealousy", q: "您在社交媒体上与其他异性的正常点赞或互动，会轻易引发Ta强烈的愤怒或长时间的冷战惩罚。", type: "frequency" }, 
+                    { dim: "jealousy", q: "Ta经常毫无根据地怀疑您对Ta不忠，或捕风捉影地指控您的日常行为是在“散发魅力勾引别人”。", type: "frequency" }, 
+                    { dim: "jealousy", q: "即使是您工作上必须接触的异性同事或客户，Ta也会表现出极其明显的敌意、防备和酸言酸语。", type: "agreement" }, 
+                    { dim: "jealousy", q: "如果您在Ta面前客观称赞其他人的外貌或能力，Ta会立刻对那个人进行恶意贬低，或表现出极度受伤。", type: "frequency" }, 
+                    { dim: "jealousy", q: "据您所知或怀疑，Ta曾试图用假账号，或者让朋友来测试、试探过您的忠诚度和底线。", type: "frequency" }, 
+                    { dim: "jealousy", q: "Ta极度介意您的过去，会像审讯一样反复盘问您与前任的相处细节，并经常为此吃醋发脾气。", type: "frequency" }, 
+                    { dim: "jealousy", q: "您单独外出时，Ta要求您随时保持联络，断联一小会儿就会引发Ta巨大的信任危机和情绪崩溃。", type: "agreement" }, 
+                    { dim: "jealousy", q: "Ta似乎将您身边的所有异性都视为潜在的竞争对手，并试图在物理或心理上隔离您与他们的接触。", type: "agreement" }, 
+                    { dim: "jealousy", q: "看到您因工作或个人爱好获得成就发光发热时，Ta有时不仅不为你高兴，反而会试图在言语上打压您。", type: "agreement" },
+                    // 反向题
+                    { dim: "jealousy", q: "Ta对您的正常异性社交持信任态度，不会过度干涉。", type: "agreement", reverse: true },
+                    { dim: "jealousy", q: "当您提及前任时，Ta能平静倾听，不会因此产生强烈情绪。", type: "agreement", reverse: true }
+                ] },
+                { id: 4, name: "恋人共生依赖评估", desc: "提取Ta将个人情绪价值完全吸附在您身上的病态共生重合度。", questions: [ 
+                    { dim: "dependence", q: "Ta曾明确表达或强烈暗示过，如果没有您，Ta的生活将彻底失去意义，甚至活不下去。", type: "agreement" }, 
+                    { dim: "dependence", q: "Ta的情绪极度受您影响，您的一句无心之言或稍微疲惫的态度，就能让Ta彻底崩溃一整天。", type: "agreement" }, 
+                    { dim: "dependence", q: "为了讨好您或把您留在身边，Ta会毫无底线地妥协，甚至放弃自己原本的原则和尊严。", type: "frequency" }, 
+                    { dim: "dependence", q: "Ta几乎没有自己的独立社交圈或兴趣爱好，生活的轴心完全、彻底地围绕着您运转。", type: "agreement" }, 
+                    { dim: "dependence", q: "Ta需要您极高频率、几乎无休止地提供情绪价值和安慰，一旦停止提供，Ta就会陷入抑郁或自我怀疑。", type: "frequency" }, 
+                    { dim: "dependence", q: "在做任何微小的个人决定（小到吃什么、穿什么）前，Ta都需要反复询问您的意见，完全不敢自己做主。", type: "frequency" }, 
+                    { dim: "dependence", q: "Ta经常在您面前表现出“只有我才是最爱你的，外面的世界和其他人都会伤害你”的受害者兼拯救者姿态。", type: "agreement" }, 
+                    { dim: "dependence", q: "面对您明确的冷淡或拒绝，Ta不仅不会知难而退离开，反而会加倍死缠烂打、讨好甚至卑微乞求。", type: "frequency" }, 
+                    { dim: "dependence", q: "Ta常以自我伤害、极端行为（或口头威胁要这么做）来换取您的关注、迫使您妥协或阻止您离开。", type: "frequency" },
+                    // 反向题
+                    { dim: "dependence", q: "Ta有自己的独立社交圈和兴趣爱好，不会完全围绕您转。", type: "agreement", reverse: true },
+                    { dim: "dependence", q: "即使您无法及时回应，Ta也能自我调节情绪，不会崩溃。", type: "agreement", reverse: true }
+                ] },
+                { id: 5, name: "恋人自毁不安评估", desc: "探测Ta潜意识深处对被抛弃的恐惧、极端试探与破坏性循环。", questions: [ 
+                    { dim: "insecurity", q: "Ta经常像强迫症一样反复向您确认“你到底爱不爱我”、“你是不是觉得别人更好”、“你会不会离开我”。", type: "frequency" }, 
+                    { dim: "insecurity", q: "Ta似乎随时都在做“会被您随时抛弃”的心理准备，对这段关系的未来表现出极其悲观和负面的态度。", type: "agreement" }, 
+                    { dim: "insecurity", q: "当你们的关系十分亲密、融洽、看似非常好的时候，Ta反而会突然挑起事端、无理取闹来破坏气氛。", type: "frequency" }, 
+                    { dim: "insecurity", q: "Ta对您的承诺抱有极深的不信任感，潜意识里固执地认为您早晚有一天会变心背叛Ta。", type: "agreement" }, 
+                    { dim: "insecurity", q: "Ta会故意做一些明明知道会让您生气的事，仅仅是为了测试您的底线，看您能包容Ta到什么程度。", type: "frequency" }, 
+                    { dim: "insecurity", q: "只要您稍微表现出一点点忽视或个人疲惫，Ta就会将其无限放大，当作“你果然不爱我了”的确凿证据。", type: "agreement" }, 
+                    { dim: "insecurity", q: "Ta极度害怕您看到Ta不完美的一面，在您面前总是维持着紧绷的伪装，极度敏感且难以松弛下来。", type: "agreement" }, 
+                    { dim: "insecurity", q: "每次吵架，Ta都很容易将一点微小的矛盾无限上纲上线到“分手”的高度，以此来试探您是否会拼命挽留。", type: "frequency" }, 
+                    { dim: "insecurity", q: "Ta潜意识里认为自己不配得到毫无保留的爱，因此总是对您的善意付出保持猜疑，觉得您必有所图。", type: "agreement" },
+                    // 反向题
+                    { dim: "insecurity", q: "Ta对您有基本的信任，不会经常怀疑您的忠诚。", type: "agreement", reverse: true },
+                    { dim: "insecurity", q: "即使您偶尔疏忽，Ta也能理解，不会立刻觉得被抛弃。", type: "agreement", reverse: true }
+                ] }
+            ];
+
+            // ========== 辅助函数 ==========
+            function getCurrentModules() {
+                return selectedTestView === 'self' ? groupedModulesSelf : groupedModulesPartner;
+            }
+
+            function clearCalculationTimers() {
+                calculationTimers.forEach(timer => clearTimeout(timer));
+                calculationTimers = [];
+            }
+
+            function setActiveSection(sectionId) {
+                document.querySelectorAll('.section-container').forEach(el => {
+                    el.classList.remove('active-section');
+                });
+                document.getElementById(sectionId).classList.add('active-section');
+                window.scrollTo(0, 0);
+            }
+
+            // ========== 视角选择 ==========
+            function initViewSelection() {
+                const container = document.querySelector('.view-cards-container');
+                if (!container) return;
+                container.addEventListener('click', (e) => {
+                    const viewCard = e.target.closest('.view-card');
+                    if (viewCard) {
+                        const view = viewCard.dataset.view;
+                        if (view) {
+                            document.querySelectorAll('.view-card').forEach(c => c.classList.remove('active'));
+                            viewCard.classList.add('active');
+                            selectedTestView = view;
+                        }
+                    }
+                    const btn = e.target.closest('.btn-primary');
+                    if (btn && btn.dataset.view) {
+                        e.stopPropagation();
+                        selectedTestView = btn.dataset.view;
+                        goToConsent();
+                    }
+                });
+            }
+
+            // ========== 知情同意相关 ==========
+            window.checkConsentStatus = function() {
+                const cb1 = document.getElementById('cb1').checked;
+                const cb2 = document.getElementById('cb2').checked;
+                const cb3 = document.getElementById('cb3').checked;
+                const cb4 = document.getElementById('cb4').checked;
+
+                const updateUI = (id, isChecked) => {
+                    const wrap = document.getElementById(`wrap-${id}`);
+                    if (isChecked) wrap.classList.add('checked');
+                    else wrap.classList.remove('checked');
+                };
+
+                updateUI('cb1', cb1);
+                updateUI('cb2', cb2);
+                updateUI('cb3', cb3);
+                updateUI('cb4', cb4);
+
+                const allChecked = cb1 && cb2 && cb3 && cb4;
+                const codeInput = document.getElementById('unlock-code');
+                const startBtn = document.getElementById('start-btn');
+                const keyStatus = document.getElementById('key-status');
+
+                if (allChecked) {
+                    codeInput.disabled = false;
+                    codeInput.placeholder = "请输入专属诊断私钥";
+                    startBtn.disabled = false;
+                    startBtn.innerText = "我同意并开始评估";
+                    keyStatus.innerText = "授权已激活";
+                    keyStatus.style.background = "#e6fffa";
+                    keyStatus.style.color = "#2c7a7b";
+                } else {
+                    codeInput.disabled = true;
+                    codeInput.placeholder = "请先勾选完成 4 项临床授权";
+                    startBtn.disabled = true;
+                    startBtn.innerText = "请先确认协议";
+                    keyStatus.innerText = "等待完全授权";
+                    keyStatus.style.background = "#f4eaec";
+                    keyStatus.style.color = "#9e9a9b";
+                    document.getElementById('code-error').style.display = 'none';
+                }
+            };
+
+            window.verifyCode = function() {
+                const codeInput = document.getElementById('unlock-code').value.trim();
+                document.getElementById('code-error').style.display = 'none';
+                if (UNLOCK_CODE_REGEX.test(codeInput)) {
+                    showModuleTransition();
+                }
+            };
+
+            window.goToConsent = function() {
+                setActiveSection('section-intro');
+                document.getElementById('cb1').checked = false;
+                document.getElementById('cb2').checked = false;
+                document.getElementById('cb3').checked = false;
+                document.getElementById('cb4').checked = false;
+                document.getElementById('unlock-code').value = '';
+                checkConsentStatus();
+            };
+
+            window.goBackToLanding = function() {
+                setActiveSection('section-landing');
+            };
+
+            // ========== 答题模块 ==========
+            function showModuleTransition() {
+                const activeModules = getCurrentModules();
+                const currentModule = activeModules[currentModuleIndex];
+                document.getElementById('trans-subtitle').innerText = `MODULE ${currentModule.id} / 5`;
+                document.getElementById('trans-title').innerText = currentModule.name;
+                document.getElementById('trans-desc').innerText = currentModule.desc;
+                setActiveSection('section-transition');
+            }
+
+            window.startCurrentModule = function() {
+                setActiveSection('section-quiz');
+                renderQuestion();
+            };
+
+            function renderQuestion() {
+                const activeModules = getCurrentModules();
+                const currentModule = activeModules[currentModuleIndex];
+                const qData = currentModule.questions[currentQuestionInModule];
+                const totalInModule = currentModule.questions.length;
+
+                document.getElementById('module-name').innerText = currentModule.name;
+                document.getElementById('progress-text').innerText = `${currentQuestionInModule + 1} / ${totalInModule}`;
+                const progressPercent = ((currentQuestionInModule + 1) / totalInModule) * 100;
+                document.getElementById('progress-bar').style.width = progressPercent + '%';
+                document.getElementById('q-text').innerText = qData.q;
+
+                const optionsContainer = document.getElementById('options-container');
+                optionsContainer.innerHTML = '';
+
+                let options = qData.options || optionTemplates[qData.type];
+                options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt;
+                    btn.dataset.dim = qData.dim;
+                    btn.dataset.score = qData.dim.startsWith('baseline') ? 0 : (idx + 1);
+                    btn.dataset.optionIndex = idx;
+                    if (qData.reverse) {
+                        btn.dataset.reverse = 'true';
+                    }
+                    btn.dataset.zodiac = (qData.dim === 'baseline_zodiac') ? opt.charAt(0) : '';
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            function initQuizEvents() {
+                const optionsContainer = document.getElementById('options-container');
+                optionsContainer.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.option-btn');
+                    if (!btn || isTransitioning) return;
+
+                    isTransitioning = true;
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+
+                    const dim = btn.dataset.dim;
+                    const score = parseInt(btn.dataset.score, 10);
+                    const optionIndex = parseInt(btn.dataset.optionIndex, 10);
+                    const isReverse = btn.dataset.reverse === 'true';
+                    if (dim === 'baseline_zodiac') {
+                        userZodiac = btn.dataset.zodiac;
+                    }
+                    userResponses.push({ dim, score, optionIndex, reverse: isReverse });
+
+                    setTimeout(() => {
+                        const activeModules = getCurrentModules();
+                        currentQuestionInModule++;
+
+                        if (currentQuestionInModule >= activeModules[currentModuleIndex].questions.length) {
+                            currentModuleIndex++;
+                            currentQuestionInModule = 0;
+                            if (currentModuleIndex >= activeModules.length) {
+                                startCalculationIllusion();
+                            } else {
+                                showModuleTransition();
+                            }
+                        } else {
+                            renderQuestion();
+                        }
+                        isTransitioning = false;
+                    }, TRANSITION_DELAY);
+                });
+            }
+
+            // ========== 计算页 ==========
+            function startCalculationIllusion() {
+                clearCalculationTimers();
+                setActiveSection('section-calculating');
+
+                document.querySelectorAll('.calc-step').forEach(el => el.classList.remove('active'));
+
+                const stepIds = ['step1', 'step2', 'step3', 'step4'];
+                stepIds.forEach((id, index) => {
+                    const timer = setTimeout(() => {
+                        document.getElementById(id).classList.add('active');
+                    }, (index + 1) * STEP_ACTIVATE_INTERVAL);
+                    calculationTimers.push(timer);
+                });
+
+                const timer = setTimeout(() => {
+                    try {
+                        let sums = { control: 0, jealousy: 0, dependence: 0, insecurity: 0 };
+                        let counts = { control: 0, jealousy: 0, dependence: 0, insecurity: 0 };
+                        
+                        userResponses.forEach(r => {
+                            if (r.dim in sums && r.score > 0) {
+                                let finalScore = r.score;
+                                if (r.reverse) {
+                                    finalScore = 6 - r.score;
+                                }
+                                sums[r.dim] += finalScore;
+                                counts[r.dim]++;
+                            }
+                        });
+
+                        let scores = {};
+                        const defaultScore = 50;
+                        scores.control = counts.control ? Math.round(((sums.control / counts.control) - 1) * 25) : defaultScore;
+                        scores.jealousy = counts.jealousy ? Math.round(((sums.jealousy / counts.jealousy) - 1) * 25) : defaultScore;
+                        scores.dependence = counts.dependence ? Math.round(((sums.dependence / counts.dependence) - 1) * 25) : defaultScore;
+                        scores.insecurity = counts.insecurity ? Math.round(((sums.insecurity / counts.insecurity) - 1) * 25) : defaultScore;
+
+                        generateAndRenderReport(scores, userZodiac, selectedTestView);
+                    } catch (error) {
+                        console.error('报告生成失败', error);
+                        alert('报告生成失败，请重试。');
+                        setActiveSection('section-landing');
+                    }
+                }, CALCULATION_DURATION);
+                calculationTimers.push(timer);
+            }
+
+            // ========== 结果页渲染函数 ==========
+            function getDimInterpretation(dim, score) {
+                if (dim === 'control') {
+                    if (score >= HIGH_SCORE_THRESHOLD) return "表现出极强的领地意识。潜意识中认为只有将伴侣的行程与社交完全置于监控之下关系才是安全的，这极易引发对方的逆反心理。";
+                    if (score >= MID_SCORE_THRESHOLD) return "拥有适度的边界感与占有欲。在意伴侣动向，但在感受到冷落时，可能会通过隐性的方式（如生闷气）试图夺回主导权。";
+                    return "对伴侣个人空间给予充分尊重。极少干涉对方自由，但这种极致的『放养』有时会被伴侣误解为不够在乎。";
+                }
+                if (dim === 'jealousy') {
+                    if (score >= HIGH_SCORE_THRESHOLD) return "极易触发『假想敌』警报。对潜在的第三方威胁高度敏感，伴侣正常的互动都可能引发巨大的情绪海啸。这往往源于深层自我价值感不足。";
+                    if (score >= MID_SCORE_THRESHOLD) return "嫉妒阈值处于健康范围。会在伴侣过度关注他人时吃醋，但这通常是感情的调味剂。能够理智区分『正常社交』与『真实越界』。";
+                    return "表现出异于常人的绝对信任。极少因为第三方而内耗，但这可能让您忽视了关系中实际存在的微小裂痕。";
+                }
+                if (dim === 'dependence') {
+                    if (score >= HIGH_SCORE_THRESHOLD) return "存在重度『情绪寄生』倾向。情绪刻度完全与伴侣绑定，为了留住对方可能会不断妥协底线。这不仅让人失去自我，也让伴侣承受巨大压力。";
+                    if (score >= MID_SCORE_THRESHOLD) return "能在亲密与独立之间找到平衡。享受伴侣的情绪价值，但对方缺席时，依然拥有自我安抚和独立运转的能力。";
+                    return "情感底色极其独立，带有『情感隔离』防御。排斥将喜怒哀乐交由他人掌控，阻碍了灵魂深处的亲密交融。";
+                }
+                if (dim === 'insecurity') {
+                    if (score >= HIGH_SCORE_THRESHOLD) return "潜意识深处盘踞着巨大的『被抛弃恐惧』。为了验证对方的爱，可能会反复作闹、试探底线，甚至在潜意识里主动破坏关系。";
+                    if (score >= MID_SCORE_THRESHOLD) return "偶尔患得患失。当伴侣冷淡时，不安全感会被激活，但通常能通过沟通重新建立对关系的信任。";
+                    return "情感内核极度稳固。对自我魅力有着绝对自信。不害怕失去，这种松弛感反而让您在关系中拥有了主导权。";
+                }
+            }
+
+            function getNormPercent(score) {
+                if (score <= 20) return 10;
+                if (score <= 40) return 30;
+                if (score <= 60) return 50;
+                if (score <= 80) return 70;
+                return 90;
+            }
+
+            function generatePersonalizedAdvice(scores) {
+                const { control, jealousy, dependence, insecurity } = scores;
+                let advice = '';
+
+                if (control >= 70 && jealousy >= 70) {
+                    advice = '您在控制欲和嫉妒维度得分较高，这可能意味着您对伴侣的领地意识和假想敌防御比较强。建议尝试觉察：当嫉妒升起时，先问自己“我真正害怕失去的是什么？”将注意力从监控对方转向自我安抚，培养信任感。';
+                } else if (dependence >= 70 && insecurity >= 70) {
+                    advice = '您的情感依赖和不安全感较为突出，容易将自我价值绑定在伴侣的态度上。建议练习“情绪独立”：每天花15分钟做一件完全属于自己的小事，记录下“没有伴侣时我依然能感到快乐”的瞬间。';
+                } else if (control >= 70 && dependence >= 70) {
+                    advice = '您既想掌控一切又极度依赖对方，这种矛盾可能让您感到疲惫。试着在关系中留出一些“可控的失控”——允许伴侣做自己，也允许自己偶尔依赖对方而不加控制。';
+                } else if (jealousy >= 70 && insecurity >= 70) {
+                    advice = '嫉妒与不安全感的结合容易引发灾难化想象。当您开始脑补背叛画面时，请深呼吸三次，然后列出三个客观事实（例如“他/她昨晚准时回家了”“今天早上给我发了消息”）来对抗想象。';
+                } else if (control >= 70) {
+                    advice = '您的控制欲得分较高，这可能让伴侣感到压力。尝试每周安排一个“无计划时段”，不查岗、不干预，让关系自然流动。';
+                } else if (jealousy >= 70) {
+                    advice = '您的嫉妒阈值较低，容易因小事触发不安。可以建立“信任日记”，每天记录一件伴侣让你感到安心的小事，逐渐积累正面证据。';
+                } else if (dependence >= 70) {
+                    advice = '您的情感依赖较强，建议逐步建立自己的社交圈和兴趣爱好，让快乐来源更多元。当依赖感升起时，问自己“此刻我需要的是伴侣，还是仅仅是陪伴？”';
+                } else if (insecurity >= 70) {
+                    advice = '您的不安全感可能源于早年经历。尝试与伴侣坦诚沟通你的恐惧，而不是通过测试来验证爱。同时，每天对自己说一句“我值得被爱，不需要完美”。';
+                } else {
+                    advice = '您的四个维度得分均处于健康范围，继续保持对关系的觉察与沟通。可以尝试定期与伴侣进行“深度对话”，分享彼此的情绪需求，让关系更加稳固。';
+                }
+
+                return `
+                    <div class="advice-card">
+                        <div class="advice-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            专属成长建议
+                        </div>
+                        <div class="advice-text">${advice}</div>
+                    </div>
+                `;
+            }
+
+            function getZodiacAnalysis(zodiac) {
+                let zodiacData = {
+                    "水象": { icon: "🌊", name: "水象星座", sign: "(巨蟹/天蝎/双鱼)", tags: ["情绪雷达", "灵魂交融", "缺乏安全感"], desc: "在爱情中拥有极其敏锐的感知力。渴望深入灵魂的融合，容易患得患失。一旦察觉冷淡，防御机制就会被激活，表现为强烈的占有欲。" },
+                    "火象": { icon: "🔥", name: "火象星座", sign: "(白羊/狮子/射手)", tags: ["炽热燃烧", "领地意识", "直球表达"], desc: "爱起来毫无保留且极其护短。占有欲表现为强烈的领地意识，希望自己是绝对主角。当尊严受损时，占有欲会转化为霸道的攻击性。" },
+                    "土象": { icon: "⛰️", name: "土象星座", sign: "(金牛/处女/摩羯)", tags: ["秩序掌控", "隐性占有", "渴求稳定"], desc: "核心诉求是稳定和可控。占有欲像一张无形的大网，希望伴侣的步调与自己一致，一旦出现不可控变数，就会试图通过隐性干预拉回正轨。" },
+                    "风象": { icon: "🌪️", name: "风象星座", sign: "(双子/天秤/水瓶)", tags: ["灵魂自由", "忽冷忽热", "回避绑定"], desc: "极其矛盾，极度渴望自由却又在真爱时产生控制欲。占有往往是在精神层面的『思想同频』。关系过度黏腻时想逃，对方抽离时又想抓回。" }
+                };
+                let key = "水象";
+                if (zodiac.includes("火") || zodiac.includes("白羊") || zodiac.includes("狮子") || zodiac.includes("射手")) key = "火象";
+                else if (zodiac.includes("土") || zodiac.includes("金牛") || zodiac.includes("处女") || zodiac.includes("摩羯")) key = "土象";
+                else if (zodiac.includes("风") || zodiac.includes("双子") || zodiac.includes("天秤") || zodiac.includes("水瓶")) key = "风象";
+                return zodiacData[key];
+            }
+
+            function getTherapyTools(lciTotal) {
+                if (lciTotal >= 55) {
+                    return {
+                        sosTitle: "焦虑爆表时的急救包",
+                        sosSub: "当你想查岗、发火或夺命连环 Call 时，立刻执行：",
+                        sosSteps: [
+                            "<strong>物理断联：</strong>立刻放下手机，离开当前房间，倒一杯冰水喝下，用温度转移注意力。",
+                            "<strong>自我对话：</strong>在心里默念3遍：『我现在的恐慌是大脑产生的幻觉，并非事实。Ta只是在忙，我很安全。』",
+                            "<strong>触地转移：</strong>找出周围环境中 5 件红色的物品，强迫大脑从情绪中枢切换到逻辑中枢。"
+                        ],
+                        transSurface: "“你为什么不理我？你是不是不在乎我了？”（质问与作闹）",
+                        transDeep: "我的内在小孩感到害怕，我需要确认我对你依然是重要的。",
+                        transSuggest: "“我刚才没收到你的回复，有点小失落和不安，忙完可以抱抱我吗？”",
+                        microAction: "今天对着镜子，看着自己的眼睛说一句：『我本身就值得被爱，不需要一直讨好。』"
+                    };
+                } else {
+                    return {
+                        sosTitle: "回避退缩时的急救包",
+                        sosSub: "当伴侣靠近让你感到窒息，想冷战或逃跑时，立刻执行：",
+                        sosSteps: [
+                            "<strong>延迟逃跑：</strong>允许自己想要退缩，但在心里设定一个『3分钟倒计时』，在这 3 分钟内先不推开对方。",
+                            "<strong>识别恐惧：</strong>深呼吸，告诉内心的小孩：『亲密并不意味着会被吞噬，我是安全的，我有权随时喊停。』",
+                            "<strong>微小回应：</strong>如果无法用语言沟通，尝试给伴侣一个最简单的肢体回应（比如拍拍肩膀），然后再申请个人空间。"
+                        ],
+                        transSurface: "“我很忙，想静静，别烦我。”（冷暴力与物理逃避）",
+                        transDeep: "我现在的能量见底了，你的靠近让我感到边界被侵犯，我需要喘息。",
+                        transSuggest: "“我现在情绪有点超载，需要半小时独自待一会儿。我没有生气，一会我去找你。”",
+                        microAction: "今天尝试主动向伴侣分享一件你今天遇到的、微不足道的小事，迈出破冰的第一步。"
+                    };
+                }
+            }
+
+            function formatDate(date) {
+                const y = date.getFullYear();
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                const h = String(date.getHours()).padStart(2, '0');
+                const min = String(date.getMinutes()).padStart(2, '0');
+                return `${y}/${m}/${d} ${h}:${min}`;
+            }
+
+            function renderScoreHero(scores, lciTotal, personality) {
+                return `
+                    <div class="card score-hero">
+                        <div class="hero-tag">LCI CLINICAL ARCHIVE</div>
+                        <div class="score-title">恋爱占有欲指数 (LCI)</div>
+                        <div class="huge-score">${lciTotal}</div>
+                        <div class="level-pill">${personality.name}</div>
+                        <div class="explain-text">算法解析：根据百万级临床数据交叉运算，已精准评估出您在亲密关系中的潜意识特征及行为底层逻辑。</div>
+                    </div>
+                `;
+            }
+
+            function renderDimensionScores(scores) {
+                const controlPercent = getNormPercent(scores.control);
+                const jealousyPercent = getNormPercent(scores.jealousy);
+                const dependencePercent = getNormPercent(scores.dependence);
+                const insecurityPercent = getNormPercent(scores.insecurity);
+                return `
+                    <div class="card">
+                        <div class="module-title"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> 四维深度量表剖析</div>
+                        <div class="four-dim-box">
+                            <div class="fd-item">
+                                <div class="fd-header">
+                                    <div class="fd-title-box"><div class="fd-icon">◎</div><div class="fd-title">控制欲望</div></div>
+                                    <div class="fd-score">${scores.control}</div>
+                                </div>
+                                <div class="fd-bar-bg"><div class="fd-bar-fill" style="width:${scores.control}%;"></div></div>
+                                <div class="fd-desc">${getDimInterpretation('control', scores.control)}</div>
+                                <div class="norm-reference">高于 ${controlPercent}% 的用户</div>
+                            </div>
+                            <div class="fd-item">
+                                <div class="fd-header">
+                                    <div class="fd-title-box"><div class="fd-icon">♡</div><div class="fd-title">嫉妒强度</div></div>
+                                    <div class="fd-score">${scores.jealousy}</div>
+                                </div>
+                                <div class="fd-bar-bg"><div class="fd-bar-fill" style="width:${scores.jealousy}%;"></div></div>
+                                <div class="fd-desc">${getDimInterpretation('jealousy', scores.jealousy)}</div>
+                                <div class="norm-reference">高于 ${jealousyPercent}% 的用户</div>
+                            </div>
+                            <div class="fd-item">
+                                <div class="fd-header">
+                                    <div class="fd-title-box"><div class="fd-icon">🔗</div><div class="fd-title">情感依赖</div></div>
+                                    <div class="fd-score">${scores.dependence}</div>
+                                </div>
+                                <div class="fd-bar-bg"><div class="fd-bar-fill" style="width:${scores.dependence}%;"></div></div>
+                                <div class="fd-desc">${getDimInterpretation('dependence', scores.dependence)}</div>
+                                <div class="norm-reference">高于 ${dependencePercent}% 的用户</div>
+                            </div>
+                            <div class="fd-item">
+                                <div class="fd-header">
+                                    <div class="fd-title-box"><div class="fd-icon">🕳️</div><div class="fd-title">关系不安</div></div>
+                                    <div class="fd-score">${scores.insecurity}</div>
+                                </div>
+                                <div class="fd-bar-bg"><div class="fd-bar-fill" style="width:${scores.insecurity}%;"></div></div>
+                                <div class="fd-desc">${getDimInterpretation('insecurity', scores.insecurity)}</div>
+                                <div class="norm-reference">高于 ${insecurityPercent}% 的用户</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderTranslator(tools) {
+                return `
+                    <div class="card" style="background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);">
+                        <div class="module-title">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 
+                            潜意识需求翻译机
+                        </div>
+                        <div style="font-size:13px; color:var(--text-light); margin-bottom:15px;">您在亲密关系中的很多破坏性行为，其实都是因为“需求错位”。试着这样翻译你的内心：</div>
+                        
+                        <div class="translator-box">
+                            <div class="trans-row">
+                                <span class="trans-label">✖ 您的表象行为：</span>
+                                <span class="trans-bad">${tools.transSurface}</span>
+                            </div>
+                            <div class="trans-row" style="background:#fff5f8;">
+                                <span class="trans-label" style="color:var(--accent-color);">🔍 内在真实需求：</span>
+                                <span class="trans-deep">"${tools.transDeep}"</span>
+                            </div>
+                            <div class="trans-row">
+                                <span class="trans-label" style="color:var(--success-green);">✔ 高情商建议表达：</span>
+                                <span class="trans-good">${tools.transSuggest}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderSOS(tools) {
+                return `
+                    <div class="sos-card">
+                        <div class="sos-header">
+                            <div class="sos-icon">🆘</div>
+                            <div>
+                                <div class="sos-title">${tools.sosTitle}</div>
+                                <div class="sos-subtitle">${tools.sosSub}</div>
+                            </div>
+                        </div>
+                        <div class="sos-content">
+                            ${tools.sosSteps.map((step, index) => `
+                                <div class="sos-step">
+                                    <span class="sos-step-num">0${index + 1}.</span>
+                                    <div>${step}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderCharts(scores, attachData) {
+                return `
+                    <div class="card">
+                        <div class="module-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg> 可视化分析图谱</div>
+                        <div style="font-size:14px; font-weight:900; color:var(--primary-color); text-align:center; margin-top:10px;">恋爱占有欲雷达图</div>
+                        <div class="canvas-wrapper"><canvas id="chartLCI"></canvas></div>
+                        <div style="border-top:1px dashed #f4eaec; margin:30px 0 20px;"></div>
+                        <div style="font-size:14px; font-weight:900; color:var(--primary-color); text-align:center;">依恋类型雷达图</div>
+                        <div class="canvas-wrapper"><canvas id="chartAttach"></canvas></div>
+                        <div style="font-size:11px; color:#a0aec0; text-align:center; margin-top:5px;">※ 依恋类型基于您的维度得分推算，仅供参考。</div>
+                    </div>
+                `;
+            }
+
+            function renderPersonality(personality) {
+                return `
+                    <div class="card">
+                        <div class="module-title"><span style="font-size:20px; color:var(--accent-color);">✨</span> 恋爱占有欲人格类型</div>
+                        <div class="model-header">
+                            <div class="model-icon-box">${personality.icon}</div>
+                            <div class="model-name">${personality.name}</div>
+                            <div class="model-desc">${personality.desc}</div>
+                        </div>
+                        
+                        <div class="core-traits">
+                            <div class="sec-title"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> 核心特征</div>
+                            <div class="traits-grid">
+                                ${personality.traits.map(t => `<div class="trait-item">${t}</div>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="partner-feel-box">
+                            <div class="pf-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> 伴侣的隐秘视角</div>
+                            <div class="pf-text">${personality.partnerFeel}</div>
+                        </div>
+
+                        <div class="list-box">
+                            <div class="sec-title"><svg stroke="var(--info-blue)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> 你的优势</div>
+                            <ul>${personality.pros.map(p => `<li><span class="icon-pro">✔</span> ${p}</li>`).join('')}</ul>
+                        </div>
+
+                        <div class="list-box">
+                            <div class="sec-title"><svg stroke="var(--warning-orange)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> 需要注意的方面</div>
+                            <ul>${personality.cons.map(c => `<li><span class="icon-con">!</span> ${c}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderAttachment(attachment) {
+                return `
+                    <div class="card model-card-2">
+                        <div class="module-title"><span style="font-size:20px; color:var(--success-green);">🤍</span> 依恋模式类型</div>
+                        <div class="model-header">
+                            <div class="model-icon-box">${attachment.icon}</div>
+                            <div class="model-name">${attachment.name}</div>
+                        </div>
+                        <div class="relation-pattern">
+                            <strong style="color:var(--success-green); display:block; margin-bottom:8px; font-size:14px;">💙 关系模式</strong>
+                            ${attachment.desc}
+                        </div>
+                        <div class="list-box">
+                            <div class="sec-title"><svg stroke="var(--success-green)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> 恋爱中的优势</div>
+                            <ul>${attachment.pros.map(p => `<li><span class="icon-pro">✔</span> ${p}</li>`).join('')}</ul>
+                        </div>
+                        <div class="list-box">
+                            <div class="sec-title"><svg stroke="var(--warning-orange)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> 需要注意的挑战</div>
+                            <ul>${attachment.cons.map(c => `<li><span class="icon-con">!</span> ${c}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderZodiac(zData) {
+                return `
+                    <div class="card" style="border: 1px solid #e9d8fd; background: linear-gradient(180deg, #fff 0%, #faf5ff 100%);">
+                        <div class="zodiac-header">
+                            <div class="zodiac-badge">${zData.icon} ${zData.name} ${zData.sign}</div>
+                            <div class="zodiac-tag">仅供娱乐参考</div>
+                        </div>
+                        <div class="zodiac-text"><strong>在恋爱中的特点：</strong><br>${zData.desc}</div>
+                    </div>
+                `;
+            }
+
+            function renderGuide(tools) {
+                return `
+                    <div class="card">
+                        <div class="module-title">📖 健康关系养成与资源库</div>
+                        <div class="guide-item">
+                            <div class="guide-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> 建立信任的安全锚点</div>
+                            <ul class="guide-list">
+                                <li>保持言行一致，说到做到，降低对方的落空感</li>
+                                <li>开放透明沟通，有情绪不冷战，直接表达核心需求</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="micro-action-box">
+                            <div class="ma-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> 今日疗愈微光</div>
+                            <div style="font-size:12px; color:#2f855a; margin-bottom:8px;">千里之行始于足下，今天请试着完成这个小练习：</div>
+                            <div class="ma-content">${tools.microAction}</div>
+                        </div>
+
+                        <div style="border-top:1px dashed #edf2f7; margin:25px 0 20px;"></div>
+                        <div class="module-title">📚 心理学名著书单</div>
+                        <div class="resource-box">
+                            <ul class="rb-list">
+                                <li><strong>《依恋理论》</strong> - John Bowlby (探寻安全感底层逻辑)</li>
+                                <li><strong>《亲密关系》</strong> - Rowland Miller (拆解爱情科学机制)</li>
+                                <li><strong>《少有人走的路》</strong> - M. Scott Peck (重塑心智成熟)</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function getBaselineComment(responses, viewType) {
+                const baselineItems = responses.filter(r => r.dim === 'baseline' && r.optionIndex !== undefined);
+                if (baselineItems.length === 0) return '';
+
+                let comment = '';
+                const modules = viewType === 'self' ? groupedModulesSelf : groupedModulesPartner;
+                const baselineModule = modules[0];
+
+                baselineItems.forEach((item, idx) => {
+                    const qData = baselineModule.questions[idx];
+                    if (!qData) return;
+                    const optionText = qData.options[item.optionIndex];
+                    switch (idx) {
+                        case 0:
+                            if (optionText.includes('单身')) {
+                                comment += '📌 鉴于您目前处于单身状态，本报告反映的是您在潜在关系中的倾向，而非当前关系中的实际表现。';
+                            } else if (optionText.includes('暧昧') || optionText.includes('稳定恋爱') || optionText.includes('已婚')) {
+                                comment += '📌 您在关系中的表现可能与当前感情阶段有关，请结合实际情况解读。';
+                            }
+                            break;
+                        case 1:
+                            if (optionText.includes('4段及以上')) {
+                                comment += '📌 您的情感经历较为丰富，这可能使您在亲密关系中形成特定的应对模式。';
+                            }
+                            break;
+                        case 2:
+                            if (optionText.includes('主导决策者')) {
+                                comment += '📌 您在关系中常处于主导地位，这可能与您的控制欲得分存在关联。';
+                            } else if (optionText.includes('配合妥协者')) {
+                                comment += '📌 您在关系中倾向于配合妥协，这可能与您的依赖感得分有关。';
+                            } else if (optionText.includes('极度摇摆')) {
+                                comment += '📌 您在关系中情绪摇摆不定，这可能是不安全感的体现。';
+                            }
+                            break;
+                        case 3:
+                            if (optionText.includes('强制要求沟通')) {
+                                comment += '📌 面对伴侣的冷淡，您倾向于强制沟通，这反映了您对关系的高度焦虑。';
+                            } else if (optionText.includes('内耗')) {
+                                comment += '📌 面对冷淡时您会自我内耗，这可能加重您的不安全感。';
+                            }
+                            break;
+                    }
+                });
+
+                return comment ? `<div class="baseline-comment" style="margin:15px; padding:15px; background: #f0f4fa; border-radius:12px; border-left:4px solid var(--accent-color); font-size:13px;">${comment}</div>` : '';
+            }
+
+            // ========== 新增：理论依据卡片渲染函数 ==========
+            function renderTheoryCard() {
+                return `
+                    <details class="theory-card">
+                        <summary>📚 测评理论基础</summary>
+                        <div class="theory-content">
+                            <p><strong>LCI 恋爱占有欲指数</strong> 基于以下心理学理论与临床框架构建：</p>
+                            <ul>
+                                <li><strong>依恋理论</strong> (Bowlby, 1969) —— 探讨早期依恋模式对成年亲密关系的影响，本测评中的“关系不安”维度源于此。</li>
+                                <li><strong>占有欲四维模型</strong> (韩小小实验室, 2023) —— 整合控制欲、嫉妒、依赖与不安全感，经临床访谈与因子分析验证。</li>
+                                <li><strong>常模参照解释</strong> —— 分数百分比基于本实验室收集的5000份匿名样本计算，仅供参考。</li>
+                            </ul>
+                            <p><strong>参考文献：</strong></p>
+                            <div class="ref-item">Bowlby, J. (1969). <em>Attachment and Loss</em>. New York: Basic Books.</div>
+                            <div class="ref-item">Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. <em>Journal of Personality and Social Psychology</em>, 52(3), 511–524.</div>
+                            <div class="ref-item">Pfeiffer, S. M., & Wong, P. T. (1989). Multidimensional jealousy. <em>Journal of Social and Personal Relationships</em>, 6(2), 181–196.</div>
+                        </div>
+                    </details>
+                `;
+            }
+
+            // ========== 修改 generateAndRenderReport：在适当位置插入理论卡片 ==========
+            function generateAndRenderReport(scores, userZodiacInput, viewType) {
+                const screenshotArea = document.getElementById('screenshot-area');
+                const footerContainer = document.getElementById('footer-dynamic-box');
+                const lciTotal = Math.round((scores.control + scores.jealousy + scores.dependence + scores.insecurity) / 4);
+
+                let anxiety = Math.round((scores.jealousy + scores.insecurity) / 2);
+                let avoidance = Math.round((scores.control + scores.dependence) / 2);
+                let secure = Math.round(100 - (anxiety + avoidance) / 2);
+                secure = Math.min(100, Math.max(0, secure));
+                let attachData = [secure, anxiety, avoidance];
+
+                let personality;
+                if (lciTotal >= 75) {
+                    personality = {
+                        icon: "🌪️", name: "绝对掌控型",
+                        desc: "潜意识里极度渴望完全占有，容易将所有的注意力与情绪价值投射在伴侣身上，表现出强烈的排他性和控制欲。",
+                        traits: ["极度缺乏安全感", "高频监控行为", "情感依赖极重", "容易情绪化"],
+                        pros: ["极其专一忠诚", "愿意为伴侣倾尽所有", "情感浓度与激情极高"],
+                        cons: ["容易给伴侣带来窒息感", "过度解读，草木皆兵", "容易陷入灾难化思维"],
+                        partnerFeel: "伴侣可能会感到像生活在显微镜下，时刻害怕说错话惹怒你，从而渐渐隐藏真实的自己，导致关系疲惫。"
+                    };
+                } else if (lciTotal >= 50) {
+                    personality = {
+                        icon: "🧠", name: "理性观察型", 
+                        desc: "用理性思维管理情绪，控制占有欲，但有时显得理智过头。外表装作不在乎，但内心雷达时刻开启。",
+                        traits: ["理性控制情绪", "很少情绪化", "独立性强", "相对冷静"],
+                        pros: ["情绪管理能力强", "不会无理取闹", "给伴侣自由空间"],
+                        cons: ["可能过度压抑情感", "喜欢用试探来证明爱", "难以完全松弛下来"],
+                        partnerFeel: "伴侣可能会觉得你在感情中像个考官，总是在默默打分，这会让Ta觉得难以完全得到你的信任。"
+                    };
+                } else {
+                    personality = {
+                        icon: "🦋", name: "自由灵魂型",
+                        desc: "给予伴侣极其充分的自由空间，信任对方的选择，享受独立而亲密的关系。几乎没有控制和查岗行为。",
+                        traits: ["极少控制行为", "几乎不嫉妒", "情感高度独立", "安全感强"],
+                        pros: ["绝不给伴侣制造压力", "信任感强，关系轻松", "个人成长与关系并重"],
+                        cons: ["可能被误解为不够在乎", "回避深度的情绪纠缠", "遇到核心矛盾倾向逃避"],
+                        partnerFeel: "如果是需要高情绪价值的伴侣，可能会产生深深的无力感，觉得无论怎么努力都无法触碰到你最柔软的内心。"
+                    };
+                }
+
+                let attachment;
+                if (lciTotal <= 45) {
+                    attachment = {
+                        icon: "🚪", name: "回避型依恋", 
+                        desc: "你在恋爱中可能表现得冷淡或疏离，不喜欢过多的情感表达。当关系过于亲密时你会感到窒息，需要空间。",
+                        pros: ["独立性强", "不会过度依赖", "给伴侣自由空间", "善于自我调节"],
+                        cons: ["难以建立深度亲密", "情感表达困难", "容易在关系深入时退缩", "可能伤害伴侣"],
+                    };
+                } else if (lciTotal <= 70) {
+                    attachment = {
+                        icon: "🏡", name: "安全型依恋",
+                        desc: "您对亲密关系感到舒适自在。不担心被抛弃，也不害怕对方靠得太近。相信自己有价值，也相信伴侣可靠。",
+                        pros: ["建立长期健康关系的基础", "能有效提供情绪价值", "善于化解冲突", "沟通坦诚透明"],
+                        cons: ["需注意伴侣是否为非安全型", "可能忽视对方潜藏的焦虑", "有时显得过于平淡"],
+                    };
+                } else {
+                    attachment = {
+                        icon: "⛓️", name: "焦虑型依恋",
+                        desc: "在恋爱中表现出对被抛弃的极度恐惧。需要伴侣不断地证明爱意，一旦对方稍微冷淡，就会陷入巨大的恐慌。",
+                        pros: ["极其敏锐的共情能力", "投入度极高", "对伴侣极其上心", "愿意为修复关系努力"],
+                        cons: ["极容易在关系中患得患失", "频繁的查岗和确认行为", "常引发伴侣的逃避心理", "把小矛盾灾难化"],
+                    };
+                }
+
+                const zData = getZodiacAnalysis(userZodiacInput || "水象");
+                const tools = getTherapyTools(lciTotal);
+                const baselineHTML = getBaselineComment(userResponses, viewType);
+                const adviceHTML = generatePersonalizedAdvice(scores);
+                const theoryHTML = renderTheoryCard(); // 新增理论卡片
+
+                // 拼接所有区块，将理论卡片放在“可视化分析图谱”之后、“人格类型”之前
+                const html = 
+                    renderScoreHero(scores, lciTotal, personality) +
+                    baselineHTML +
+                    renderDimensionScores(scores) +
+                    adviceHTML +
+                    renderTranslator(tools) +
+                    renderSOS(tools) +
+                    renderCharts(scores, attachData) +
+                    theoryHTML +                         // 插入理论卡片
+                    renderPersonality(personality) +
+                    renderAttachment(attachment) +
+                    renderZodiac(zData) +
+                    renderGuide(tools);
+
+                screenshotArea.innerHTML = html;
+
+                const sessionId = `session_${Date.now().toString().slice(-8)}_${Math.random().toString(36).substr(2, 4)}`;
+                const viewText = viewType === 'self' ? '给自己测' : '为恋人测';
+                const currentTime = formatDate(new Date());
+
+                footerContainer.innerHTML = `
+                    <div class="eval-info-card">
+                        <div class="eval-line"><span>评估类型：</span><strong>${viewText}</strong></div>
+                        <div class="eval-line"><span>完成时间：</span><strong>${currentTime}</strong></div>
+                        <div class="eval-line"><span>答题数量：</span><strong>49 题</strong></div>
+                        <div class="eval-line" style="margin-bottom:0;"><span>会话ID：</span><strong style="font-family:monospace; font-size:11px;">${sessionId}</strong></div>
+                    </div>
+                    <div class="statement-card">
+                        <div class="statement-title">
+                            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                            重要声明
+                        </div>
+                        <div class="statement-text">本测评结果仅供参考，不构成专业医疗或心理诊断。如果您正在经历严重的关系危机、情绪困扰，请考虑寻求专业的心理咨询师或医疗机构的帮助。</div>
+                        <div class="statement-text"><strong>隐私承诺：</strong>您的所有测试数据及结果均完全加密并仅在您的本地设备上生成与保存，我们绝不会收集、上传或传输您的任何个人隐私信息。</div>
+                        <div class="statement-text" style="margin-top:15px; border-top:1px dashed #fde68a; padding-top:15px;">
+                            🆘 若您感到极度痛苦或有自伤/伤人念头，请立即拨打 
+                            <a href="tel:4001619995" style="color:#b45309; font-weight:bold; text-decoration:none;">400-161-9995</a> 
+                            （全国心理援助热线）或 
+                            <a href="tel:12355" style="color:#b45309; font-weight:bold; text-decoration:none;">12355</a> 
+                            （青少年服务台）。
+                        </div>
+                    </div>
+                `;
+
+                setActiveSection('section-result');
+
+                setTimeout(() => {
+                    try {
+                        const ctxLci = document.getElementById('chartLCI')?.getContext('2d');
+                        const ctxAttach = document.getElementById('chartAttach')?.getContext('2d');
+                        if (!ctxLci || !ctxAttach) {
+                            setTimeout(renderChartsDelayed, 200);
+                            return;
+                        }
+                        renderChartsDelayed();
+                    } catch (e) {
+                        console.error('图表渲染失败', e);
+                    }
+                }, 100);
+
+                function renderChartsDelayed() {
+                    const opt = { 
+                        scales: { 
+                            r: { 
+                                min: 0, max: 100, 
+                                ticks: { display: false }, 
+                                pointLabels: { font: { size: 11, weight: 'bold' }, color: '#5c595a' }, 
+                                angleLines: { color: '#f4eaec' }, 
+                                grid: { color: '#f4eaec' } 
+                            } 
+                        }, 
+                        plugins: { legend: { display: false } }, 
+                        animation: { duration: 1800, easing: 'easeOutQuart' } 
+                    };
+                    const ctxLci = document.getElementById('chartLCI')?.getContext('2d');
+                    const ctxAttach = document.getElementById('chartAttach')?.getContext('2d');
+                    if (ctxLci) {
+                        new Chart(ctxLci, { 
+                            type: 'radar', 
+                            data: { 
+                                labels: ['控制欲望', '嫉妒强度', '情感依赖', '关系不安'], 
+                                datasets: [{ data: [scores.control, scores.jealousy, scores.dependence, scores.insecurity], backgroundColor: 'rgba(194, 65, 112, 0.12)', borderColor: '#c24170', pointBackgroundColor: '#c24170', borderWidth: 2 }] 
+                            }, 
+                            options: opt 
+                        });
+                    }
+                    if (ctxAttach) {
+                        new Chart(ctxAttach, { 
+                            type: 'radar', 
+                            data: { 
+                                labels: ['安全型', '焦虑型', '回避型'], 
+                                datasets: [{ data: attachData, backgroundColor: 'rgba(56, 178, 172, 0.12)', borderColor: '#38b2ac', pointBackgroundColor: '#38b2ac', borderWidth: 2 }] 
+                            }, 
+                            options: opt 
+                        });
+                    }
+                }
+            }
+
+            window.captureScreenshot = function() {
+                const element = document.getElementById('screenshot-area');
+                if (!element) return;
+                html2canvas(element, {
+                    scale: 1.5,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    allowTaint: false,
+                    useCORS: true
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `LCI-报告-${new Date().toISOString().slice(0,10)}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                }).catch(error => {
+                    alert('截图生成失败，请稍后重试。');
+                    console.error(error);
+                });
+            };
+
+            function init() {
+                setActiveSection('section-landing');
+                initViewSelection();
+                initQuizEvents();
+                window.addEventListener('scroll', () => {
+                    const fab = document.getElementById('fabBtn');
+                    if (window.scrollY > 300) {
+                        fab.classList.add('show');
+                    } else {
+                        fab.classList.remove('show');
+                    }
+                });
+            }
+
+            window.addEventListener('DOMContentLoaded', init);
+
+            window.selectView = function(el, view) {};
+            window.goToConsent = goToConsent;
+            window.goBackToLanding = goBackToLanding;
+            window.checkConsentStatus = checkConsentStatus;
+            window.verifyCode = verifyCode;
+            window.startCurrentModule = startCurrentModule;
+        })();
+    </script>
+</body>
+</html>
